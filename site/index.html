@@ -13,7 +13,8 @@
     />
     <meta property="og:title" content="Get the Codifykit Sales app" />
     <meta property="og:description" content="Every call counts. Download for Android or add it to your iPhone Home Screen." />
-    <meta property="og:image" content="/img/og.png" />
+    <meta property="og:image" content="https://codifykit-sales.vercel.app/img/og.jpg" />
+    <meta property="og:url" content="https://codifykit-sales.vercel.app/" />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="/img/favicon.svg" type="image/svg+xml" />
@@ -21,7 +22,8 @@
     <link rel="preload" href="/fonts/outfit-600.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/outfit-400.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/styles.css" />
-    <script src="/config.js" defer></script>
+    <script src="/config.js"></script>
+    <script src="/boot.js"></script>
     <script src="/vendor/qrcode.js" defer></script>
     <script src="/script.js" defer></script>
   </head>
@@ -78,7 +80,7 @@
         <div class="hero-copy">
           <h1 class="hero-title">
             <span class="line"><span>Every call</span></span>
-            <span class="line"><span>counts.</span></span>
+            <span class="line"><span>counts<span class="dot">.</span></span></span>
           </h1>
           <p class="hero-sub">
             The Codifykit Sales app puts your leads, today's call target and every follow-up on your phone.
@@ -152,6 +154,11 @@
                       <div class="a-fu">
                         <span class="a-time t-blue">15:30</span>
                         <div><b>Bluewave Opticals</b><span>Interested, send website quote</span></div>
+                        <span class="a-go" aria-hidden="true"><svg><use href="#i-arrow" /></svg></span>
+                      </div>
+                      <div class="a-fu">
+                        <span class="a-time t-blue">17:30</span>
+                        <div><b>Green Leaf Clinic</b><span>Call back, evenings</span></div>
                         <span class="a-go" aria-hidden="true"><svg><use href="#i-arrow" /></svg></span>
                       </div>
                     </div>
@@ -237,7 +244,6 @@
                   <button type="button" data-go="today" aria-label="Today" aria-current="page"><svg aria-hidden="true"><use href="#i-home" /></svg></button>
                   <button type="button" data-go="leads" aria-label="Leads"><svg aria-hidden="true"><use href="#i-people" /></svg></button>
                   <button type="button" data-go="followups" aria-label="Follow-ups"><svg aria-hidden="true"><use href="#i-cal" /></svg></button>
-                  <button type="button" data-go="outcome" aria-label="After the call"><svg aria-hidden="true"><use href="#i-stats" /></svg></button>
                 </nav>
               </div>
             </div>
@@ -427,7 +433,7 @@
                     <div class="g-pwa-sheet"><i></i><i></i><span class="g-pwa-btn">Sign in</span></div>
                     <div class="g-safari">
                       <div class="g-safari-url"><svg><use href="#i-lock" /></svg>codifykit-sales.pages.dev</div>
-                      <div class="g-safari-tools"><svg><use href="#i-back" /></svg><svg class="flip"><use href="#i-back" /></svg><svg class="hl"><use href="#i-share" /></svg><svg><use href="#i-book" /></svg><svg><use href="#i-tabs" /></svg></div>
+                      <div class="g-safari-tools"><svg><use href="#i-back" /></svg><svg class="flip"><use href="#i-back" /></svg><span class="g-share-btn"><svg><use href="#i-share" /></svg></span><svg><use href="#i-book" /></svg><svg><use href="#i-tabs" /></svg></div>
                     </div>
                   </div>
                   <div class="g-scr" data-step="3">
@@ -543,7 +549,7 @@
               <p>Your next lead is always ready. Tap once and your phone dials.</p>
             </div>
             <div class="f-ui" aria-hidden="true">
-              <span class="a-cta static"><span>Call next lead, Green Leaf Clinic</span><span class="a-cta-ic"><svg><use href="#i-arrow" /></svg></span></span>
+              <span class="a-cta static"><span>Call next lead, Harbour Cafe</span><span class="a-cta-ic"><svg><use href="#i-arrow" /></svg></span></span>
             </div>
           </article>
 
