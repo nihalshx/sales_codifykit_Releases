@@ -26,11 +26,15 @@ Codifykit Sales is the internal sales-calling tracker of the Codifykit agency.
   - puts the visitor's phone card first ("Your phone"), warns iPhone users outside Safari, shows a QR
     code on computers;
   - reads `api.github.com/repos/<releasesRepo>/releases` for the version, APK size and **What's new**
-    (cached 10 min in sessionStorage; drafts and pre-releases are skipped);
+    (fresh on every visit; drafts and pre-releases are skipped);
   - drives the hero's live app preview (startup animation, then Today / Leads / Follow-ups /
     After-the-call screens), the step-by-step install guide, and the hero's "×" grid canvas.
-- The Android button must stay
-  `https://github.com/<releasesRepo>/releases/latest/download/codifykit-sales.apk`.
+- Android downloads go through **`/download`** (`api/download.js`, a tiny Vercel Function, rewritten in
+  `vercel.json`). On every tap it follows GitHub's `releases/latest/download/codifykit-sales.apk`
+  redirects on the server and sends the phone straight to the file host, so the newest build downloads
+  without opening github.com. Keep its `REPO` in step with `site/config.js`. It must stay a redirect:
+  never proxy or store the APK on Vercel.
+- The page's release info is fetched fresh on every visit (no local cache).
 
 ## Rules
 - Design: the app's "New style". Colours and radii from `brand/tokens.ts` only; font Outfit
@@ -43,4 +47,4 @@ Codifykit Sales is the internal sales-calling tracker of the Codifykit agency.
 - No trackers, no analytics, no third-party fonts or CDNs, no cookies. The only outside request is the
   GitHub API. Keep `vercel.json`'s Content-Security-Policy in step if that changes.
 - No secrets in this repo, ever. Never add the app's design pack, build plan or admin screens.
-- Keep it static: no framework or build step unless asked.
+- Keep it static: no framework or build step. The only server code is `api/download.js`.

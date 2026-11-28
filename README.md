@@ -2,8 +2,8 @@
 
 **Install page:** https://codifykit-sales.vercel.app
 
-- **Android:** download [`codifykit-sales.apk`](https://github.com/nihalshx/sales_codifykit_Releases/releases/latest/download/codifykit-sales.apk)
-  on your phone and open it.
+- **Android:** open https://codifykit-sales.vercel.app/download on your phone. It always downloads the
+  newest `codifykit-sales.apk`.
 - **iPhone:** open https://codifykit-sales.pages.dev/m/ in Safari → Share → Add to Home Screen.
 
 ---
@@ -14,7 +14,8 @@
 |---|---|
 | `site/` | The install website (plain HTML, CSS and JS, no build step). Deployed by Vercel. |
 | `site/config.js` | The only settings: releases repository, APK file name, iPhone app address. |
-| `vercel.json` | Tells Vercel to serve `site/` as-is, plus security headers. |
+| `api/download.js` | `/download`: sends the phone straight to the newest release's APK (no GitHub page). |
+| `vercel.json` | Tells Vercel to serve `site/` as-is, the `/download` route and security headers. |
 | `brand/` | Design tokens, logos and the Outfit font (OFL licence). |
 | Releases | The Android app. Each release attaches `codifykit-sales.apk`. |
 
@@ -26,8 +27,9 @@ The website reads this repository's GitHub Releases, so it updates by itself.
 2. Tag: the version, e.g. `v1.0.1`. Title: `Version 1.0.1`.
 3. Notes: what changed, as a short list (`- Faster sign-in`). The page shows the first lines under
    **What's new**.
-4. Attach the APK and name it exactly **`codifykit-sales.apk`**. The download button always points to
-   `releases/latest/download/codifykit-sales.apk`, so any other name breaks it.
+4. Attach the APK and name it exactly **`codifykit-sales.apk`**. The download button (`/download`) always
+   fetches that file from the newest release, so any other name breaks it. Extra files such as
+   `codifykit-sales-v1.0.1.apk` are fine alongside it.
 5. **Publish release.** Don't tick "Set as a pre-release": the page skips pre-releases and drafts.
 
 The private code repository's "Android APK" workflow can do all of this automatically (it needs the

@@ -16,23 +16,16 @@
 
   var repo = cfg.releasesRepo;
   var apkName = cfg.apkName || 'codifykit-sales.apk';
-  var apkUrl = repo ? 'https://github.com/' + repo + '/releases/latest/download/' + apkName : '#android';
+  // Same-site link: /download (api/download.js) always sends the newest build straight to the phone
+  var apkUrl = cfg.downloadUrl || '/download';
   var iphoneUrl = cfg.iphoneAppUrl || '#iphone';
-
-  function store(get, key, value) {
-    try {
-      if (get) return JSON.parse(sessionStorage.getItem(key) || 'null');
-      sessionStorage.setItem(key, JSON.stringify(value));
-    } catch (e) {
-      return null;
-    }
-  }
 
   /* ---------------- Install cards, hero buttons, QR ---------------- */
   function setupInstall() {
     var apk = $('#apk');
     var pwa = $('#pwa');
     apk.href = apkUrl;
+    apk.setAttribute('download', apkName);
     pwa.href = iphoneUrl;
 
     if (platform !== 'desktop') {
@@ -64,6 +57,7 @@
     var icon = primary.querySelector('use');
     if (platform === 'android') {
       primary.href = apkUrl;
+      primary.setAttribute('download', apkName);
       label.textContent = 'Download for Android';
     } else if (platform === 'iphone') {
       primary.href = env.iosNotSafari ? '#install' : iphoneUrl;
@@ -192,37 +186,19 @@
 
   function loadReleases() {
     if (!repo) return;
-    var cached = store(true, 'ck-releases');
-    if (cached && Date.now() - cached.t < 10 * 60 * 1000) {
-      showReleases(cached.data);
-      return;
-    }
+    // No local cache: every visit asks GitHub, so a new release shows up straight away.
+    // "no-cache" revalidates with the ETag; unchanged answers come back as 304 and don't use up the rate limit.
     fetch('https://api.github.com/repos/' + repo + '/releases?per_page=6', {
+      cache: 'no-cache',
       headers: { accept: 'application/vnd.github+json' },
     })
       .then(function (r) {
         if (!r.ok) throw new Error('GitHub ' + r.status);
         return r.json();
       })
-      .then(function (data) {
-        var slim = (data || []).map(function (r) {
-          return {
-            tag_name: r.tag_name,
-            name: r.name,
-            body: r.body,
-            draft: r.draft,
-            prerelease: r.prerelease,
-            published_at: r.published_at,
-            assets: (r.assets || []).map(function (a) {
-              return { name: a.name, size: a.size };
-            }),
-          };
-        });
-        store(false, 'ck-releases', { t: Date.now(), data: slim });
-        showReleases(slim);
-      })
+      .then(showReleases)
       .catch(function () {
-        /* offline or rate limited: the download link still works */
+        /* offline or rate limited: the download button still gets the newest build */
       });
   }
 
